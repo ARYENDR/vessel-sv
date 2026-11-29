@@ -14,7 +14,7 @@
 
       a == null ? path = path : path = a
       onPathChange?.(path)
-      await invoke("set_cache", {k: "folder_path", v: path})
+      await invoke("set_config", {k: "folder_path", v: path})
     }
 
 </script>
