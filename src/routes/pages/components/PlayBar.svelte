@@ -85,7 +85,8 @@
                 <img class="max-h-6 dark:invert" src={svgNext} alt="">
             </button>
         </div>
-        <div class="relative w-full h-5">
+        <div class="relative w-full flex flex-row items-center gap-1 h-5">
+                <h1>{Math.floor(stamp)}</h1>
             <div class="rounded-full w-150 bg-main-fg h-2 hover:h4 relative overflow-hidden">
                 <div style:width="{((sliderStamp/currentlyPlaying.length) * 100).toString()}%" class="absolute w-1 h-full bg-green-500"></div>
 
@@ -96,9 +97,8 @@
                     } bind:value={sliderStamp} onclick={() => {sliderStamp = newStamp}} class="appearance-none bg-transparent accent-amber-400 opacity-0 outline-none bg-none cursor-pointer w-full" type="range" min={0} max={currentlyPlaying.length}>
             </div>
             <div class="flex flex-row justify-between dark:text-white">
-                <h1>{Math.floor(stamp)}</h1>
-                <h1>{Math.floor(currentlyPlaying.length)}</h1>
             </div>
+                <h1>{Math.floor(currentlyPlaying.length)}</h1>
         </div>
     </div>
     <div class="w-100 mr-5 flex flex-row justify-end">
