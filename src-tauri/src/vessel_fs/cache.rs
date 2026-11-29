@@ -25,7 +25,16 @@ pub fn cache_control() -> Result<(), String> {
             .expect("fail to create file");
     }
 
+    cache_init();
+
     Ok(())
+}
+
+pub fn cache_init() {
+    let mut cache_toml = get_cache();
+    if !cache_toml.contains_key("volume") {
+        set_cache("volume", "1.0");
+    }
 }
 
 #[tauri::command]
