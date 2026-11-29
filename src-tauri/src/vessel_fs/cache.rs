@@ -2,6 +2,8 @@ use std::fs;
 
 use toml::Table;
 
+use crate::audiosys::audio::VesAudio;
+
 /// checks if dir exists, create dir. check if file exists, create file
 pub fn cache_control() -> Result<(), String> {
     let project_dir = directories::ProjectDirs::from("org", "vxil", "vessel")
@@ -97,4 +99,9 @@ pub fn get_cache_by_key(k: &str) -> String {
     } else {
         String::from("")
     }
+}
+
+#[tauri::command]
+pub fn get_vesaudio(path: String) -> VesAudio {
+    VesAudio::get(&path.replace("\"", ""))
 }
