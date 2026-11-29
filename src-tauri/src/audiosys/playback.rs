@@ -17,6 +17,7 @@ enum Message {
     Stop,
     Seek(f64),
     Set(f64),
+    SetVolume(f32),
 }
 
 // this took me days of documentation and i am proud of it aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
@@ -64,23 +65,23 @@ pub fn spawn_audio_thread(app: &AppHandle) -> AudTx {
                     Message::PlayPause => {
                         match player.is_paused() {
                             false => {
-                                while player.volume() > 0.0 {
-                                    player.set_volume(player.volume() - 0.01);
-                                    thread::sleep(Duration::from_millis(5));
-                                }
+                                // while player.volume() > 0.0 {
+                                //     player.set_volume(player.volume() - 0.01);
+                                //     thread::sleep(Duration::from_millis(5));
+                                // }
                                 player.pause();
-                                player.set_volume(1.0);
+                                // player.set_volume(1.0);
                                 app.emit("is_playing", false);
                             }
                             true => {
                                 app.emit("is_playing", true);
-                                player.set_volume(0.0);
+                                // player.set_volume(0.0);
                                 player.play();
-                                while player.volume() < 1.0 {
-                                    player.set_volume(player.volume() + 0.01);
-                                    thread::sleep(Duration::from_millis(5));
-                                }
-                                player.set_volume(1.0);
+                                // while player.volume() < 1.0 {
+                                //     player.set_volume(player.volume() + 0.01);
+                                //     thread::sleep(Duration::from_millis(5));
+                                // }
+                                // player.set_volume(1.0);
                             }
                         }
                         println!("{}", player.is_paused());
@@ -105,6 +106,10 @@ pub fn spawn_audio_thread(app: &AppHandle) -> AudTx {
                     Message::Set(d) => {
                         player.try_seek(Duration::from_secs_f64(d));
                     }
+                    Message::SetVolume(d) => {
+                        player.set_volume(d);
+                        println!("{}", d);
+                    }
                 }
             } else {
                 continue;
@@ -121,6 +126,7 @@ pub fn playback(
     path: Option<String>,
     duration: Option<f64>,
     audio: State<'_, AudTx>,
+    volume: Option<f32>,
 ) -> Result<(), String> {
     let cmd = match message.as_str() {
         "Play" => Message::Play(path.ok_or("Play needs a path")?),
@@ -128,6 +134,7 @@ pub fn playback(
         "Stop" => Message::Stop,
         "Seek" => Message::Seek(duration.ok_or(0.0).unwrap()),
         "Set" => Message::Set(duration.ok_or(0.0).unwrap()),
+        "SetVolume" => Message::SetVolume(volume.ok_or(1.0).unwrap()),
         other => return Err(format!("unknown playback message: {other}")),
     };
     audio.0.lock().unwrap().send(cmd).map_err(|e| e.to_string())
