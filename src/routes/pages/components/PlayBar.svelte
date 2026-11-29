@@ -63,7 +63,7 @@
                 {#each currentlyPlaying.artists as artist, i}
 
                     {#if currentlyPlaying.artists.length > 1 && currentlyPlaying.artists.length -1 != i}
-                        <h1 class="text-sm">{artist}, </h1>
+                        <h1 class="text-sm">{artist} • </h1>
                     {:else}
                         <h1 class="text-sm">{artist}</h1>
                     {/if}

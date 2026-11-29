@@ -37,6 +37,7 @@ pub fn spawn_audio_thread(app: &AppHandle) -> AudTx {
             println!("{}", player.get_pos().as_secs_f64());
             thread::sleep(Duration::from_millis(200));
             if let Ok(msg) = rx.try_recv() {
+                let volume: f32 = get_cache_by_key("volume").trim().parse().unwrap();
                 match msg {
                     Message::Play(path) => {
                         player.set_volume(1.0);
