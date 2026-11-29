@@ -71,7 +71,11 @@ pub fn set_cache(k: &str, v: &str) {
     let project_dir = directories::ProjectDirs::from("org", "vxil", "vessel")
         .expect("home not found, digitally homeless, i see...");
     let mut cache_toml = get_cache();
-    cache_toml.insert(k.to_string(), toml::Value::String(v.to_string()));
+    if let Ok(v) = v.trim().parse::<f32>() {
+        cache_toml.insert(k.to_string(), toml::Value::Float(v as f64));
+    } else {
+        cache_toml.insert(k.to_string(), toml::Value::String(v.to_string()));
+    }
     let cache_str = toml::to_string(&cache_toml).unwrap();
     fs::write(project_dir.cache_dir().join("vescache.toml"), cache_str).expect("fail to write");
 }
