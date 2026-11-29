@@ -9,6 +9,8 @@
     let newStamp = $state(0)
     let isPlaying = $state(false)
 
+    let volumeValue = $state(1.0);
+
     $effect(() => {
 
       const cpnlp = listen<{}>("currently_playing", (c) => {
@@ -100,19 +102,16 @@
         </div>
     </div>
     <div class="w-100 mr-5 flex flex-row justify-end">
-        <div class="w-50 flex flex-row justify-between">
-            <button>
-                L
-            </button>
-            <button>
-                W
-            </button>
-            <button>
-                S
-            </button>
-            <button>
-                V
-            </button>
+        <div class="w-50 flex flex-row justify-end gap-1">
+            <div class="rounded-full w-30 bg-main-fg h-2 hover:h4 relative overflow-hidden">
+                <div style:width="{volumeValue * 100}%" class="absolute w-1 h-full bg-green-500"></div>
+                <input onchange={
+                    // IMPL! audio
+                    async () => {await invoke("playback", {message: "SetVolume", volume: volumeValue}); sliderStamp = stamp}
+                    } bind:value={volumeValue} class="appearance-none bg-transparent accent-amber-400 opacity-0 outline-none bg-none cursor-pointer w-full" type="range" step={0.01} min={0} max={1} />
+
+            </div>
+                <!-- <h1>VOL: {volumeValue}</h1> -->
         </div>
     </div>
 </main>
