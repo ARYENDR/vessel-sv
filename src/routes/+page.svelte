@@ -8,7 +8,7 @@
     let folderPath = $state('');
 
     onMount(async () => {
-      folderPath = await invoke("get_cache_by_key", {k: "folder_path"})
+      folderPath = await invoke("get_config_by_key", {k: "folder_path"})
     })
 </script>
 
