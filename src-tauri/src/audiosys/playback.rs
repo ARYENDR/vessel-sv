@@ -9,7 +9,10 @@ use rodio::{Decoder, DeviceSinkBuilder, Player};
 use serde::Serialize;
 use tauri::{AppHandle, Emitter, EventLoopMessage, State, Wry, ipc::Channel};
 
-use crate::audiosys::audio::VesAudio;
+use crate::{
+    audiosys::audio::VesAudio,
+    vessel_fs::cache::{get_cache_by_key, set_cache},
+};
 
 enum Message {
     Play(String),
@@ -53,6 +56,8 @@ pub fn spawn_audio_thread(app: &AppHandle) -> AudTx {
                                 player.clear();
                                 player.append(source);
                                 player.play();
+                                player.set_volume(volume);
+                                set_cache("last_played", &path.as_str());
                                 println!("playing");
                                 app.emit("is_playing", true).unwrap();
                                 app.emit("currently_playing", VesAudio::get(&path));
@@ -66,23 +71,23 @@ pub fn spawn_audio_thread(app: &AppHandle) -> AudTx {
                     Message::PlayPause => {
                         match player.is_paused() {
                             false => {
-                                // while player.volume() > 0.0 {
-                                //     player.set_volume(player.volume() - 0.01);
-                                //     thread::sleep(Duration::from_millis(5));
-                                // }
+                                while player.volume() > 0.0 {
+                                    player.set_volume(player.volume() - 0.01);
+                                    thread::sleep(Duration::from_millis(5));
+                                }
                                 player.pause();
-                                // player.set_volume(1.0);
+                                player.set_volume(volume);
                                 app.emit("is_playing", false);
                             }
                             true => {
                                 app.emit("is_playing", true);
-                                // player.set_volume(0.0);
+                                player.set_volume(0.0);
                                 player.play();
-                                // while player.volume() < 1.0 {
-                                //     player.set_volume(player.volume() + 0.01);
-                                //     thread::sleep(Duration::from_millis(5));
-                                // }
-                                // player.set_volume(1.0);
+                                while player.volume() < volume {
+                                    player.set_volume(player.volume() + 0.01);
+                                    thread::sleep(Duration::from_millis(5));
+                                }
+                                player.set_volume(volume);
                             }
                         }
                         println!("{}", player.is_paused());
@@ -108,6 +113,7 @@ pub fn spawn_audio_thread(app: &AppHandle) -> AudTx {
                         player.try_seek(Duration::from_secs_f64(d));
                     }
                     Message::SetVolume(d) => {
+                        set_cache("volume", d.to_string().as_str());
                         player.set_volume(d);
                         println!("{}", d);
                     }
