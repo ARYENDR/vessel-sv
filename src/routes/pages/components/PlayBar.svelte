@@ -44,12 +44,22 @@
     //   };
     // });
 
+    onMount(async () => {
+      let volval: string = await invoke("get_cache_by_key", {k: "volume"})
+      volumeValue = parseFloat(volval);
+      console.log(volumeValue)
+
+      let lastPlayedPath = await invoke("get_cache_by_key", {k: "last_played"})
+      currentlyPlaying = await invoke("get_vesaudio", {path: lastPlayedPath})
+    })
+
     import svgPlay from "../../../lib/assets/play.svg"
     import svgPause from "../../../lib/assets/pause.svg"
     import svgNext from "../../../lib/assets/next.svg"
     import svgPrev from "../../../lib/assets/previous.svg"
     import svgSeekback from "../../../lib/assets/seek-backwards.svg"
     import svgSeekforw from "../../../lib/assets/seek-forward.svg"
+    import { onMount } from "svelte";
 
 </script>
 <main class="flex flex-row h-25 bg-main-highlight py-10 fixed bottom-0 justify-around items-center w-screen dark:text-white">
