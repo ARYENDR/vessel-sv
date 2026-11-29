@@ -35,7 +35,7 @@ pub fn cache_control() -> Result<(), String> {
 pub fn cache_init() {
     let mut cache_toml = get_cache();
     if !cache_toml.contains_key("volume") {
-        set_cache("volume", "1");
+        set_cache("volume", "1.0");
     }
 }
 
