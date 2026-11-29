@@ -46,8 +46,8 @@ pub fn run() {
             greet,
             vessel_fs::filesystem::get_audio_meta,
             audiosys::playback::playback,
-            vessel_fs::cache::get_cache_by_key,
-            vessel_fs::cache::set_cache,
+            vessel_fs::cache::get_config_by_key,
+            vessel_fs::cache::set_config,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

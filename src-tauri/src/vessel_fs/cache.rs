@@ -19,16 +19,16 @@ pub fn cache_control() -> Result<(), String> {
 }
 
 #[tauri::command]
-pub fn set_cache(k: &str, v: &str) {
+pub fn set_config(k: &str, v: &str) {
     let project_dir = directories::ProjectDirs::from("org", "vxil", "vessel")
         .expect("home not found, digitally homeless, i see...");
-    let mut cache_toml = get_cache();
+    let mut cache_toml = get_config();
     cache_toml.insert(k.to_string(), toml::Value::String(v.to_string()));
     let cache_str = toml::to_string(&cache_toml).unwrap();
     fs::write(project_dir.config_dir().join("vesconfig.toml"), cache_str).expect("fail to write");
 }
 
-fn get_cache() -> Table {
+fn get_config() -> Table {
     let project_dir =
         directories::ProjectDirs::from("org", "vxil", "vessel").expect("no home found... weird...");
     let toml_str = fs::read_to_string(project_dir.config_dir().join("vesconfig.toml")).unwrap();
@@ -37,8 +37,8 @@ fn get_cache() -> Table {
 }
 
 #[tauri::command]
-pub fn get_cache_by_key(k: &str) -> String {
-    let toml_cache = get_cache();
+pub fn get_config_by_key(k: &str) -> String {
+    let toml_cache = get_config();
     if let Some(val) = toml_cache.get(k) {
         let value_str = val.to_string();
         value_str
