@@ -2,16 +2,26 @@ use std::fs;
 
 use toml::Table;
 
-// checks if dir exists, create dir. check if file exists, create file
+/// checks if dir exists, create dir. check if file exists, create file
 pub fn cache_control() -> Result<(), String> {
     let project_dir = directories::ProjectDirs::from("org", "vxil", "vessel")
         .expect("home not found, how do you manage this");
 
+    // config
     if let Ok(_) = fs::create_dir(project_dir.config_dir()) {
         fs::write(project_dir.clone().config_dir().join("vesconfig.toml"), "")
             .expect("fail to create file");
     } else if !fs::exists(project_dir.config_dir().join("vesconfig.toml")).expect("fail to check") {
         fs::write(project_dir.clone().config_dir().join("vesconfig.toml"), "")
+            .expect("fail to create file");
+    }
+
+    // cache
+    if let Ok(_) = fs::create_dir(project_dir.cache_dir()) {
+        fs::write(project_dir.clone().cache_dir().join("vescache.toml"), "")
+            .expect("fail to create file");
+    } else if !fs::exists(project_dir.cache_dir().join("vescache.toml")).expect("fail to check") {
+        fs::write(project_dir.clone().cache_dir().join("vescache.toml"), "")
             .expect("fail to create file");
     }
 
