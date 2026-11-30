@@ -55,8 +55,8 @@ pub fn spawn_audio_thread(app: &AppHandle) -> AudTx {
                             Ok(source) => {
                                 player.clear();
                                 player.append(source);
-                                player.play();
                                 player.set_volume(volume);
+                                player.play();
                                 set_cache("last_played", &path.as_str());
                                 println!("playing");
                                 app.emit("is_playing", true).unwrap();
