@@ -17,8 +17,6 @@ use crate::audiosys::audio::VesAudio;
 // just use rodio
 // read/write meta with lofty
 
-pub struct Library(pub Mutex<HashMap<String, PathBuf>>);
-
 #[tauri::command]
 pub fn get_audio_meta(path: String) -> Vec<VesAudio> {
     let path = path.replace("\"", "");
