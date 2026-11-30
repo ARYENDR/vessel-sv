@@ -5,8 +5,9 @@
     let currentlyPlaying = $state({})
     let stamp: number = $state(0)
 
-    let sliderStamp = $derived(stamp);
+    let isSliderDown = $state(false)
     let newStamp = $state(0)
+    let sliderStamp = $derived(isSliderDown ? newStamp : stamp);
     let isPlaying = $state(false)
 
     let volumeValue = $state(1.0);
@@ -101,10 +102,9 @@
                 <div style:width="{((sliderStamp/currentlyPlaying.length) * 100).toString()}%" class="absolute w-1 h-full bg-green-500"></div>
 
 
-                <!-- BUG: This works but only half the time -->
                 <input onchange={
-                    async () => {await invoke("playback", {message: "Set", duration: sliderStamp}); sliderStamp = stamp}
-                    } bind:value={sliderStamp} onclick={() => {sliderStamp = newStamp}} class="appearance-none bg-transparent accent-amber-400 opacity-0 outline-none bg-none cursor-pointer w-full" type="range" min={0} max={currentlyPlaying.length}>
+                    async (e) => {await invoke("playback", {message: "Set", duration: e.currentTarget.valueAsNumber}); isSliderDown = false}
+                    } bind:value={sliderStamp} oninput={(e) => {isSliderDown = true; newStamp = e.currentTarget.valueAsNumber}} class="appearance-none bg-transparent accent-amber-400 opacity-0 outline-none bg-none cursor-pointer w-full" type="range" min={0} max={currentlyPlaying.length}>
             </div>
             <div class="flex flex-row justify-between dark:text-white">
             </div>
