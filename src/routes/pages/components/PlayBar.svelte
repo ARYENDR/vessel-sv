@@ -97,7 +97,7 @@
             </button>
         </div>
         <div class="relative w-full flex flex-row items-center gap-1 h-5">
-                <h1>{Math.floor(stamp)}</h1>
+            <h1 class="w-7 text-end">{Math.floor(stamp)}</h1>
             <div class="rounded-full w-150 bg-main-fg h-2 hover:h4 relative overflow-hidden">
                 <div style:width="{((sliderStamp/currentlyPlaying.length) * 100).toString()}%" class="absolute w-1 h-full bg-green-500"></div>
 
@@ -108,7 +108,7 @@
             </div>
             <div class="flex flex-row justify-between dark:text-white">
             </div>
-                <h1>{Math.floor(currentlyPlaying.length)}</h1>
+            <h1 class="w-7 text-start">{Math.floor(currentlyPlaying.length)}</h1>
         </div>
     </div>
     <div class="w-100 mr-5 flex flex-row justify-end">
