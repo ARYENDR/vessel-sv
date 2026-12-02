@@ -37,6 +37,11 @@ pub fn spawn_audio_thread(app: &AppHandle) -> AudTx {
         let player = Player::connect_new(&sink.mixer());
 
         loop {
+            if player.empty() {
+                app.emit("is_playing", false);
+                app.emit("nothing", true);
+                println!("end");
+            }
             app.emit("stamp", player.get_pos().as_secs_f64()).unwrap();
             // println!("{}", player.get_pos().as_secs_f64());
             thread::sleep(Duration::from_millis(200));
