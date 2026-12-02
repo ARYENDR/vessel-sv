@@ -28,7 +28,7 @@ pub fn get_audio_meta(path: String) -> Vec<VesAudio> {
                     audio_extensions.contains(&x.to_ascii_lowercase().to_str().unwrap())
                 }) {
                     let tagged_file = read_from_path(ent.path()).expect("Fail to read");
-                    println!("{}", ent.path().display());
+                    // println!("{}", ent.path().display());
                     if let Some(tag) = tagged_file.primary_tag() {
                         let audiotagged = audiotags::Tag::new().read_from_path(ent.path()).unwrap();
 
@@ -70,7 +70,7 @@ pub fn get_cover(path: &str) -> Option<Vec<u8>> {
         .to_string();
     let tagged = lofty::read_from_path(path);
     Some(
-        tagged
+        tagged // ignore errors, it still works
             .unwrap()
             .primary_tag()
             .unwrap()
