@@ -25,8 +25,8 @@
       })
 
       const sunlp = listen<number>('stamp', (s) => {
-          stamp = s.payload;
-          // console.log(stamp)
+        stamp = s.payload;
+        // console.log(stamp)
       });
 
       return () => {
