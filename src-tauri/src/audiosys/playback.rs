@@ -49,6 +49,7 @@ pub fn spawn_audio_thread(app: &AppHandle) -> AudTx {
                     }
                     Message::Ready(path) => {
                         player.set_volume(1.0);
+                        player.try_seek(Duration::from_millis(0));
                         let path = path.replace("\"", "");
                         let file = match File::open(&path) {
                             Ok(f) => f,
