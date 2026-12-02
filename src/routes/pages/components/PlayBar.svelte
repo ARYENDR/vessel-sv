@@ -51,7 +51,10 @@
       console.log(volumeValue)
 
       let lastPlayedPath = await invoke("get_cache_by_key", {k: "last_played"})
-      currentlyPlaying = await invoke("get_vesaudio", {path: lastPlayedPath})
+      // playback
+      await invoke("playback", {message: "Ready", path: lastPlayedPath})
+
+      currentlyPlaying = lastPlayedPath ? await invoke("get_vesaudio", {path: lastPlayedPath}) : {}
     })
 
     import svgPlay from "../../../lib/assets/play.svg"
