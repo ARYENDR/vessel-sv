@@ -60,11 +60,11 @@ impl VesAudio {
                 .into_iter()
                 .map(|s| s.to_string())
                 .collect(),
-            track_number: tagged.track().unwrap(),
+            track_number: tagged.track().unwrap_or(1),
             path: path.to_string(),
             has_cover: tagged.pictures().is_empty(),
             length: tag.properties().duration().as_secs_f64(),
-            lyric_path: path.clone().replace("mp3", "lrc"),
+            lyric_path: path.replace("mp3", "lrc"),
             description: "no desc".to_string(),
             rating: 7,
         }
