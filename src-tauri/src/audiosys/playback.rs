@@ -15,7 +15,8 @@ use crate::{
 };
 
 enum Message {
-    Play(String),
+    Ready(String),
+    Play(),
     PlayPause,
     Stop,
     Seek(f64),
@@ -37,13 +38,18 @@ pub fn spawn_audio_thread(app: &AppHandle) -> AudTx {
 
         loop {
             app.emit("stamp", player.get_pos().as_secs_f64()).unwrap();
-            println!("{}", player.get_pos().as_secs_f64());
+            // println!("{}", player.get_pos().as_secs_f64());
             thread::sleep(Duration::from_millis(200));
             if let Ok(msg) = rx.try_recv() {
                 let volume: f32 = get_cache_by_key("volume").trim().parse().unwrap();
                 match msg {
-                    Message::Play(path) => {
+                    Message::Play() => {
+                        player.play();
+                        app.emit("is_playing", true).unwrap();
+                    }
+                    Message::Ready(path) => {
                         player.set_volume(1.0);
+                        let path = path.replace("\"", "");
                         let file = match File::open(&path) {
                             Ok(f) => f,
                             Err(e) => {
@@ -56,10 +62,10 @@ pub fn spawn_audio_thread(app: &AppHandle) -> AudTx {
                                 player.clear();
                                 player.append(source);
                                 player.set_volume(volume);
-                                player.play();
+                                // player.play();
                                 set_cache("last_played", &path.as_str());
                                 println!("playing");
-                                app.emit("is_playing", true).unwrap();
+                                // app.emit("is_playing", true).unwrap();
                                 app.emit("currently_playing", VesAudio::get(&path));
                             }
                             Err(e) => {
@@ -136,7 +142,8 @@ pub fn playback(
     volume: Option<f32>,
 ) -> Result<(), String> {
     let cmd = match message.as_str() {
-        "Play" => Message::Play(path.ok_or("Play needs a path")?),
+        "Ready" => Message::Ready(path.ok_or("Path needed to set audio")?),
+        "Play" => Message::Play(),
         "PlayPause" => Message::PlayPause,
         "Stop" => Message::Stop,
         "Seek" => Message::Seek(duration.ok_or(0.0).unwrap()),
