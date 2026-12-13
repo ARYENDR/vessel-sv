@@ -8,6 +8,12 @@ use crate::{
 mod audiosys;
 mod vessel_fs;
 
+struct AppState {
+    queue: Queue,
+    library: Vec<VesAudio>, // string is path
+    queue_path: PathBuf,
+}
+
 // this stays on
 #[tauri::command]
 fn greet(name: &str) -> String {
