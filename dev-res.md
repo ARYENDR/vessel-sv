@@ -1,6 +1,6 @@
 # DEV RESOURCE
 ### When you see the following words within the codebase, follow the instructions.
-Eda, screw up, please.
+Eda, don't screw up, please.
 
 # IMPL!
 ### Implement this!
