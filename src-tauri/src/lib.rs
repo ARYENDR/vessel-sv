@@ -5,7 +5,6 @@ use crate::{
     vessel_fs::{cache::cache_control, filesystem::get_cover},
 };
 
-// Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
 mod audiosys;
 mod vessel_fs;
 
